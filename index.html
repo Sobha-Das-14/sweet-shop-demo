@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Krishna Sweets & Namkeen | Pure Taste, Tradition</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* 
+         * DESIGN VARIABLES & RESET 
+         */
+        :root {
+            --color-primary: #A91B0D; /* Deep Maroon */
+            --color-secondary: #FF9933; /* Saffron */
+            --color-gold: #D4AF37; /* Gold */
+            --color-cream: #FFF8E1; /* Cream Background */
+            --color-white: #FFFFFF;
+            --color-text-dark: #3E2723;
+            --color-text-light: #5D4037;
+            --shadow-soft: 0 10px 30px rgba(0,0,0,0.08);
+            --shadow-hover: 0 15px 35px rgba(169, 27, 13, 0.15);
+            --transition: all 0.4s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-cream);
+            color: var(--color-text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--color-primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* 
+         * UTILITIES & ANIMATIONS 
+         */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Section Heading */
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--color-secondary), var(--color-primary));
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--color-text-light);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Scroll Animation Classes (AOS style via CSS/JS) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-delay:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-delay:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-delay:nth-child(3) { transition-delay: 0.3s; }
+        .stagger-delay:nth-child(4) { transition-delay: 0.4s; }
+
+        /* 
+         * NAVIGATION 
+         */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--color-gold);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--color-text-dark);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--color-secondary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--color-secondary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 153, 51, 0.3);
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 153, 51, 0.5);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+
+        /* 
+         * HERO SECTION 
+         */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax feel */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 60px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--color-cream);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            animation: slowZoom 8s infinite alternate;
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeUp 1s ease-out 0.5s forwards;
+        }
+
+        .hero-buttons {
+            opacity: 0;
+            animation: fadeUp 1s ease-out 1s forwards;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 153, 51, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 153, 51, 0.6);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+        }
+
+        /* 
+         * ABOUT US 
+         */
+        .about {
+            background-color: var(--color-white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .about-img-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100px;
+            height: 100px;
+            border-top: 5px solid var(--color-gold);
+            border-left: 5px solid var(--color-gold);
+            z-index: 1;
+        }
+
+        .about-img-wrapper img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        .about-img-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-features {
+            margin-top: 20px;
+            display: grid;
+            gap: 15px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .feature-item i {
+            color: var(--color-primary);
+        }
+
+        /* 
+         * MENU CARDS (SWEETS & NAMKEEN) 
+         */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--color-white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--color-gold);
+            color: var(--color-text-dark);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .card-body {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: var(--color-text-dark);
+        }
+
+        .card-price {
+            font-size: 1.1rem;
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card-btn {
+            background-color: transparent;
+            border: 2px solid var(--color-secondary);
+            color: var(--color-secondary);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .product-card:hover .card-btn {
+            background-color: var(--color-secondary);
+            color: white;
+        }
+
+        /* 
+         * WHY CHOOSE US 
+         */
+        .features-section {
+            background-color: var(--color-white);
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-box {
+            padding: 30px;
+            border-radius: 15px;
+            background: var(--color-cream);
+            transition: var(--transition);
+        }
+
+        .feature-box:hover {
+            background: white;
+            box-shadow: var(--shadow-soft);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--color-text-dark);
+        }
+
+        /* 
+         * FESTIVE SECTION 
+         */
+        .festive-section {
+            background: linear-gradient(rgba(169, 27, 13, 0.85), rgba(169, 27, 13, 0.85)), url('https://images.unsplash.com/photo-1547471080-759100428f26?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+        }
+
+        .festive-section h2 {
+            color: var(--color-gold);
+            border-bottom: none;
+        }
+        
+        .festive-section h2::after {
+            background: var(--color-gold);
+        }
+
+        .festive-tags {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .festive-tag {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(5px);
+            padding: 15px 30px;
+            border: 1px solid var(--color-gold);
+            border-radius: 30px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .festive-tag:hover {
+            background: var(--color-gold);
+            color: var(--color-primary);
+            transform: scale(1.1);
+        }
+
+        /* 
+         * CONTACT SECTION 
+         */
+        .contact {
+            background-color: var(--color-cream);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .contact-info {
+            padding: 50px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--color-cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-primary);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            border: none;
+        }
+
+        /* 
+         * FOOTER 
+         */
+        footer {
+            background-color: #2D1B16; /* Dark Brown/Black */
+            color: var(--color-cream);
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--color-gold);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-secondary);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--color-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--color-gold);
+            color: var(--color-primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* 
+         * ANIMATIONS KEYFRAMES 
+         */
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 
+         * MEDIA QUERIES 
+         */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.2rem; }
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: 0.5s;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            .nav-menu.active { left: 0; }
+            .hamburger { display: block; }
+            .about-grid, .contact-container { grid-template-columns: 1fr; }
+            .about-img-wrapper { order: -1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-om"></i> Shree Krishna
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#sweets" class="nav-link">Sweets</a></li>
+                <li><a href="#namkeen" class="nav-link">Namkeen</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#contact" class="nav-btn">Order Online</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Shree Krishna Sweets & Namkeen</h1>
+            <p class="hero-tagline">Pure Taste, Traditional Indian Sweets</p>
+            <div class="hero-buttons">
+                <a href="tel:+919876543210" class="btn btn-primary">
+                    <i class="fas fa-phone-alt"></i> Call Now
+                </a>
+                <a href="https://wa.me/919876543210" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Order
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section id="about" class="section-padding about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content reveal">
+                    <h4>Our Legacy</h4>
+                    <h2>Authentic Taste, Since 1985</h2>
+                    <p>Welcome to Shree Krishna Sweets, a family-owned sweet shop dedicated to preserving the rich culinary heritage of India. We believe that sweets are not just food, but an emotion to be shared.</p>
+                    <br>
+                    <p>Every item is crafted using traditional recipes passed down through generations, ensuring the authentic "Ghar ka khana" taste that you miss.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i> 100% Fresh Ingredients
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i> Hygienic Preparation
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i> No Preservatives
+                        </div>
+                    </div>
+                    <br>
+                    <a href="#sweets" class="btn btn-primary" style="padding: 10px 25px; font-size: 0.9rem;">Explore Menu</a>
+                </div>
+                <div class="about-img-wrapper reveal stagger-delay">
+                    <!-- Shop Interior Image -->
+                    <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sweet Shop Interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SWEETS SECTION -->
+    <section id="sweets" class="section-padding">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2 class="section-title">Our Premium Sweets</h2>
+                <p class="section-subtitle">Handcrafted with pure ghee and love</p>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Rasgulla -->
+                <div class="product-card reveal stagger-delay">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1666190094762-c8a31d0147a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Rasgulla">
+                        <span class="card-badge">Bestseller</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Bengali Rasgulla</h3>
+                        <span class="card-price">₹320 / kg</span>
+                        <button class="card-btn" onclick="orderItem('Rasgulla')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Gulab Jamun -->
+                <div class="product-card reveal stagger-delay">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Gulab Jamun">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Hot Gulab Jamun</h3>
+                        <span class="card-price">₹340 / kg</span>
+                        <button class="card-btn" onclick="orderItem('Gulab Jamun')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Kaju Katli -->
+                <div class="product-card reveal stagger-delay">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Kaju Katli">
+                        <span class="card-badge">Diwali Favorite</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Kaju Katli</h3>
+                        <span class="card-price">₹600 / kg</span>
+                        <button class="card-btn" onclick="orderItem('Kaju Katli')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Motichoor Laddu -->
+                <div class="product-card reveal stagger-delay">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1611293388250-580b08c4a147?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Motichoor Laddu">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Motichoor Laddu</h3>
+                        <span class="card-price">₹380 / kg</span>
+                        <button class="card-btn" onclick="orderItem('Motichoor Laddu')">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NAMKEEN SECTION -->
+    <section id="namkeen" class="section-padding" style="background-color: white;">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2 class="section-title">Namkeen & Snacks</h2>
+                <p class="section-subtitle">Crunchy, spicy, and perfectly savory</p>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Bhujia -->
+                <div class="product-card reveal stagger-delay">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1627267487867-627e7e3d31ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bhujia">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Rajasthani Bhujia</h3>
+                        <span class="card-price">₹180 / kg</span>
+                        <button class="card-btn" onclick="orderItem('Bhujia')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Samosa -->
+                <div class="product-card reveal stagger-delay">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1601050690117-64fba44b5dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Samosa">
+                        <span class="card-badge">Hot Selling</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Khasta Samosa</h3>
+                        <span class="card-price">₹20 / pcs</span>
+                        <button class="card-btn" onclick="orderItem('Samosa')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Kachori -->
+                <div class="product-card reveal stagger-delay">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1626132647523-66e0ec246549?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Kachori">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Pyaz Kachori</h3>
+                        <span class="card-price">₹25 / pcs</span>
+                        <button class="card-btn" onclick="orderItem('Kachori')">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Mixture -->
+                <div class="product-card reveal stagger-delay">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1596456832357-35cd4b5c48a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mixture">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Premium Mixture</h3>
+                        <span class="card-price">₹200 / kg</span>
+                        <button class="card-btn" onclick="orderItem('Mixture')">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section-padding features-section">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2 class="section-title">Why Choose Us</h2>
+                <p class="section-subtitle">Quality you can trust, taste you will love</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-box reveal stagger-delay">
+                    <i class="fas fa-leaf feature-icon"></i>
+                    <h3 class="feature-title">100% Fresh</h3>
+                    <p>Made fresh daily using the finest quality ingredients sourced directly from the market.</p>
+                </div>
+                <div class="feature-box reveal stagger-delay">
+                    <i class="fas fa-hand-sparkles feature-icon"></i>
+                    <h3 class="feature-title">Hygienic</h3>
+                    <p>We maintain strict hygiene standards in our kitchen to ensure safe and healthy food.</p>
+                </div>
+                <div class="feature-box reveal stagger-delay">
+                    <i class="fas fa-award feature-icon"></i>
+                    <h3 class="feature-title">Authentic</h3>
+                    <p>No shortcuts. We follow age-old traditional recipes to bring you the real Indian taste.</p>
+                </div>
+                <div class="feature-box reveal stagger-delay">
+                    <i class="fas fa-gift feature-icon"></i>
+                    <h3 class="feature-title">Bulk Orders</h3>
+                    <p>Special packaging and discounts available for weddings, corporate gifts, and festivals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FESTIVE SECTION -->
+    <section class="section-padding festive-section">
+        <div class="container reveal">
+            <h2 class="section-title">Celebrate Every Festival</h2>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto;">Make your celebrations sweeter with our special festive hampers and custom gift packs.</p>
+            
+            <div class="festive-tags">
+                <div class="festive-tag"><i class="fas fa-diya"></i> Diwali</div>
+                <div class="festive-tag"><i class="fas fa-palette"></i> Holi</div>
+                <div class="festive-tag"><i class="fas fa-hand-holding-heart"></i> Raksha Bandhan</div>
+                <div class="festive-tag"><i class="fas fa-rings-wedding"></i> Weddings</div>
+            </div>
+            <br><br>
+            <a href="#contact" class="btn btn-primary" style="background-color: var(--color-gold); color: var(--color-primary);">Enquire Bulk Order</a>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section-padding contact">
+        <div class="container">
+            <div class="text-center reveal" style="margin-bottom: 40px;">
+                <h2 class="section-title">Visit Us Today</h2>
+                <p class="section-subtitle">We'd love to serve you the best sweets in town</p>
+            </div>
+
+            <div class="contact-container reveal">
+                <div class="contact-info">
+                    <h3 style="margin-bottom: 25px;">Get In Touch</h3>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Shop No. 12, Main Market Road,<br>Near Central School, Jaipur, Rajasthan - 302001</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 98765 43210</p>
+                            <p>+91 12345 67890</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4>Opening Hours</h4>
+                            <p>Mon - Sun: 08:00 AM - 10:00 PM</p>
+                            <p>Open on all festivals</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <a href="https://wa.me/919876543210" class="btn btn-whatsapp" style="width: 100%; justify-content: center;">
+                            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="map-wrapper">
+                    <!-- Embedded Google Map (Placeholder for Jaipur) -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3557.683787713377!2d75.82226!3d26.9124!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDU0JzQ0LjYiTiA3NcKwNDknMjAuMSJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="color: white; margin-bottom: 20px; display: inline-block;">
+                        <i class="fas fa-om" style="color: var(--color-gold);"></i> Shree Krishna
+                    </a>
+                    <p style="color: #bbb; font-size: 0.9rem;">
+                        Bringing the authentic taste of Indian sweets and namkeen to your doorstep. Tradition meets purity in every bite.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#sweets">Our Menu</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#sweets">Sweets</a></li>
+                        <li><a href="#namkeen">Namkeen</a></li>
+                        <li><a href="#contact">Gift Packs</a></li>
+                        <li><a href="#contact">Bulk Orders</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 Shree Krishna Sweets & Namkeen. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR INTERACTIONS & ANIMATIONS -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.querySelector('i').classList.toggle('fa-bars');
+            hamburger.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Close menu when clicking a link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.querySelector('i').classList.add('fa-bars');
+                hamburger.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // 2. Scroll Animation (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, {
+            threshold: 0.15, // Trigger when 15% of element is visible
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // 3. Order Interaction (Simulated)
+        function orderItem(itemName) {
+            // In a real app, this would add to cart. Here, we redirect to WhatsApp with a pre-filled message
+            const phoneNumber = "919876543210"; // Dummy number
+            const message = `Hello Shree Krishna Sweets, I would like to order ${itemName}.`;
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            // Open WhatsApp in new tab
+            window.open(url, '_blank');
+        }
+
+        // 4. Navbar Shadow on Scroll
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = "0 5px 20px rgba(0,0,0,0.1)";
+                navbar.style.padding = "10px 0";
+            } else {
+                navbar.style.boxShadow = "none";
+                navbar.style.padding = "15px 0";
+            }
+        });
+
+    </script>
+</body>
+</html>
